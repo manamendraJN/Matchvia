@@ -19,14 +19,14 @@
   <div class="space-y-4">
     {% for court, chips in view.courts %}
       <section class="card space-y-3">
-        <h3 class="flex flex-wrap items-baseline gap-x-2 font-bold">{{ court.name }} <span class="text-sm font-normal text-slate-600">{{ court.get_sports_display }}</span></h3>
+        <h3 class="flex flex-wrap items-baseline gap-x-2"><span class="font-display text-2xl font-extrabold text-pitch-900">{{ court.name }}</span> <span class="text-sm text-slate-600">{{ court.get_sports_display }}</span></h3>
         {% if chips %}
           <ul class="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {% for chip in chips %}
               <li>
                 {% if chip.available %}
                   <a href="{% url 'book_review' %}?court={{ court.pk }}&amp;start={{ chip.slot.start|date:'Y-m-d\TH:i' }}" class="chip w-full">
-                    <span class="text-sm">{{ chip.slot.start|time12 }}</span>
+                    <span class="score text-lg leading-tight">{{ chip.slot.start|time12 }}</span>
                     <span class="text-xs font-normal text-slate-600">{{ chip.slot.price_lkr|lkr }}{% if chip.slot.is_next_day %} · {% translate "next day" %}{% endif %}</span>
                   </a>
                 {% else %}

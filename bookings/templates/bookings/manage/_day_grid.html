@@ -4,10 +4,10 @@
      hx-get="{% url 'manage:dashboard' venue.pk %}?date={{ day.isoformat }}{% if show_cancelled %}&amp;cancelled=1{% endif %}"
      hx-trigger="every 30s" hx-swap="outerHTML">
   {# Daily summary (C6) as three small stats. #}
-  <dl class="mb-4 grid grid-cols-3 gap-2 text-center">
-    <div class="rounded-xl bg-white px-2 py-2 ring-1 ring-slate-200"><dt class="text-xs text-slate-600">{% translate "Bookings" %}</dt><dd class="text-lg font-extrabold tabular-nums">{{ cal.summary.bookings }}</dd></div>
-    <div class="rounded-xl bg-white px-2 py-2 ring-1 ring-slate-200"><dt class="text-xs text-slate-600">{% translate "Expected" %}</dt><dd class="text-lg font-extrabold tabular-nums">{{ cal.summary.expected_lkr|lkr }}</dd></div>
-    <div class="rounded-xl bg-white px-2 py-2 ring-1 ring-slate-200"><dt class="text-xs text-slate-600">{% translate "Free peak slots" %}</dt><dd class="text-lg font-extrabold tabular-nums">{{ cal.summary.free_peak_slots }}</dd></div>
+  <dl class="mb-4 grid grid-cols-3 overflow-hidden rounded-xl bg-pitch-900 text-center text-white">
+    <div class="border-r border-white/10 px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Bookings" %}</dt><dd class="score text-3xl leading-tight text-flood-400">{{ cal.summary.bookings }}</dd></div>
+    <div class="border-r border-white/10 px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Expected" %}</dt><dd class="score text-2xl leading-tight text-flood-400 sm:text-3xl">{{ cal.summary.expected_lkr|lkr }}</dd></div>
+    <div class="px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Free peak slots" %}</dt><dd class="score text-3xl leading-tight text-flood-400">{{ cal.summary.free_peak_slots }}</dd></div>
   </dl>
   <p class="sr-only">
     {% blocktranslate count n=cal.summary.bookings %}{{ n }} booking{% plural %}{{ n }} bookings{% endblocktranslate %}
@@ -28,7 +28,7 @@
         <thead>
           <tr>
             <th class="sticky left-0 z-10 w-16 bg-slate-50"></th>
-            {% for court in cal.courts %}<th class="min-w-32 px-1 py-2 text-left font-semibold">{{ court.name }}</th>{% endfor %}
+            {% for court in cal.courts %}<th class="min-w-32 px-1 py-2 text-left font-display text-xl font-extrabold text-pitch-900">{{ court.name }}</th>{% endfor %}
           </tr>
         </thead>
         <tbody>
@@ -42,7 +42,7 @@
                   <td rowspan="{{ cell.rowspan }}" class="align-top">{% include "bookings/manage/_card.html" with b=cell.booking %}</td>
                 {% elif cell.kind == "free" %}
                   <td class="align-top {% if row.is_now %}border-t-2 border-red-500{% endif %}">
-                    <a href="{% url 'manage:booking_new' venue.pk %}?{{ cell.query }}" class="flex min-h-12 items-center justify-center gap-1 rounded-lg border border-dashed border-green-500 bg-white text-xs font-semibold text-green-700 transition-colors duration-150 hover:border-green-700 hover:bg-green-50">{% icon "plus" "size-3.5" %}{% translate "free" %}</a>
+                    <a href="{% url 'manage:booking_new' venue.pk %}?{{ cell.query }}" class="flex min-h-12 items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 bg-white/70 text-xs font-semibold text-slate-400 transition-colors duration-150 hover:border-green-600 hover:bg-green-50 hover:text-green-700">{% icon "plus" "size-3.5" %}{% translate "free" %}</a>
                   </td>
                 {% elif cell.kind == "closed" %}
                   <td class="min-h-12 rounded-lg bg-slate-100"></td>

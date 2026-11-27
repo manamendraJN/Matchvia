@@ -6,11 +6,14 @@
 
 {% block content %}
   <article class="space-y-6">
-    <header class="overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+    <header class="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
       {% if venue.cover_photo %}
         <img src="{{ venue.cover_photo.url }}" alt="" class="aspect-video w-full object-cover sm:aspect-[21/9]">
       {% else %}
-        <div class="flex aspect-[21/9] w-full items-center justify-center bg-green-800 text-green-200" aria-hidden="true">{% icon "ball" "size-16" %}</div>
+        <div class="floodlit relative flex aspect-[21/9] w-full items-end overflow-hidden">
+          <div class="absolute inset-[8%] opacity-40">{% include "components/court_lines.html" %}</div>
+          <span class="relative m-3 rounded-md bg-pitch-950/70 px-2 py-1 text-xs font-semibold text-chalk-dim">{% translate "No venue photo yet" %}</span>
+        </div>
       {% endif %}
       <div class="space-y-4 p-5">
         <div class="flex items-start gap-3">

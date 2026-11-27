@@ -8,12 +8,11 @@
     <a href="{{ back_url }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900">{% icon "arrow-left" "size-4" %}{% translate "Back to times" %}</a>
     <h1 class="page-title">{% translate "Review booking" %}</h1>
 
-    <div class="card flex items-start gap-4">
-      <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-green-50 text-green-700">{% icon "calendar" "size-6" %}</span>
-      <div class="min-w-0">
-        <p class="font-bold">{{ venue.name }} · {{ court.name }}</p>
-        <p class="text-lg tabular-nums">{{ when }}</p>
-      </div>
+    {# The match ticket: what you're booking, at a glance. #}
+    <div class="floodlit relative overflow-hidden rounded-xl p-5 text-white">
+      <span class="absolute inset-y-0 right-0 w-1/3 opacity-25" aria-hidden="true">{% include "components/court_lines.html" %}</span>
+      <p class="relative text-sm font-semibold text-flood-300">{{ venue.name }} · {{ court.name }}</p>
+      <p class="score relative mt-1 text-3xl leading-tight">{{ when }}</p>
     </div>
 
     {% if options|length > 1 %}
