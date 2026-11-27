@@ -151,7 +151,7 @@
   @apply btn bg-red-700 text-white shadow-sm hover:bg-red-800 active:bg-red-900;
 }
 @utility btn-dark {
-  @apply btn bg-slate-800 text-white shadow-sm hover:bg-slate-900;
+  @apply btn bg-pitch-900 text-white shadow-sm hover:bg-pitch-800;
 }
 @utility btn-block {
   @apply w-full;
