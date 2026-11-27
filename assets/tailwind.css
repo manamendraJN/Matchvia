@@ -434,3 +434,21 @@
   from { opacity: 0; transform: translateY(28px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Hero court fades in from below, so its lines never cross the headline or text. */
+.hero-fade {
+  mask-image: linear-gradient(to top, #000 40%, transparent 100%);
+}
+/* Sideways rows (days): a slim, quiet scrollbar and a fade at the right edge hinting at more. */
+.scroll-row {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-300) transparent;
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.scroll-row::-webkit-scrollbar {
+  height: 4px;
+}
+.scroll-row::-webkit-scrollbar-thumb {
+  background: var(--color-slate-300);
+  border-radius: 9999px;
+}

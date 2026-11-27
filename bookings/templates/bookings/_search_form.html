@@ -18,7 +18,7 @@
 
   <fieldset class="space-y-2">
     <legend class="flex items-center gap-1.5 text-sm font-semibold text-slate-800">{% icon "calendar" "size-4 text-slate-500" %}{% translate "Day" %}</legend>
-    <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-2">
+    <div class="scroll-row -mx-1 flex gap-2 overflow-x-auto px-1 pt-1 pb-2">
       {% for radio in form.date %}
         <label class="pill">{{ radio.tag }}{{ radio.choice_label }}</label>
       {% endfor %}
