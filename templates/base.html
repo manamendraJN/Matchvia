@@ -12,13 +12,14 @@
   <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
   <link rel="icon" type="image/png" sizes="192x192" href="{% static 'icons/icon-192.png' %}">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
+  <link rel="preload" href="{% static 'vendor/fonts/barlow-condensed-800-latin.woff2' %}" as="font" type="font/woff2" crossorigin nonce="{{ csp_nonce }}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}" nonce="{{ csp_nonce }}">
   <script src="{% static 'vendor/htmx/htmx.min.js' %}" nonce="{{ csp_nonce }}" defer></script>
   <script src="{% static 'js/app.js' %}" nonce="{{ csp_nonce }}" defer></script>
   {% block head %}{% endblock %}
 </head>
 {# Every HTMX request carries the CSRF token (architecture 5.1). #}
-<body class="flex min-h-dvh flex-col bg-slate-50 font-sans text-slate-900 antialiased"
+<body class="flex min-h-dvh flex-col bg-chalk font-sans text-slate-900 antialiased"
       hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-3 focus:py-2 focus:shadow">
     {% translate "Skip to content" %}
@@ -26,8 +27,8 @@
 
   <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
     <div class="mx-auto flex h-16 w-full {% block header_width %}max-w-5xl{% endblock %} items-center justify-between gap-4 px-4">
-      <a href="{% url 'home' %}" class="flex items-center gap-2 rounded-lg text-lg font-extrabold tracking-tight text-slate-900">
-        <span class="flex size-9 items-center justify-center rounded-xl bg-green-700 text-white shadow-sm">{% icon "ball" "size-5" %}</span>
+      <a href="{% url 'home' %}" class="flex items-center gap-2 rounded-lg font-display text-2xl font-extrabold tracking-tight text-pitch-900">
+        <span class="flex size-9 items-center justify-center rounded-lg bg-pitch-900 text-flood-400 shadow-sm">{% icon "ball" "size-5" %}</span>
         Matchvia
       </a>
       {% block header_actions %}
@@ -50,8 +51,8 @@
     </div>
   </header>
 
-  <main id="main" class="mx-auto w-full {% block main_width %}max-w-[30rem]{% endblock %} flex-1 px-4 pt-6 pb-28 md:pb-12">
-    {% include "components/messages.html" %}
+  <main id="main" class="mx-auto w-full {% block main_width %}max-w-[30rem]{% endblock %} flex-1 {% block main_space %}px-4 pt-6 pb-28 md:pb-12{% endblock %}">
+    {% block messages %}{% include "components/messages.html" %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
 

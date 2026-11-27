@@ -5,8 +5,11 @@
  * This file lives outside static/ so collectstatic never sees the bare `@import "tailwindcss"`,
  * which the manifest storage would try to resolve as a file.
  *
- * Design rules: docs/screens.md section 1 (system fonts only, 48 px targets, colour always with
- * text or an icon, body line height 1.6 for Sinhala later).
+ * Design rules: docs/screens.md section 1 (48 px targets, colour always with text or an icon,
+ * body line height 1.6 for Sinhala later). Visual identity "Floodlight" (decision log, 27 Nov
+ * 2026): a match night under floodlights; the court's chalk line markings are the graphic
+ * language; one self-hosted display face (Barlow Condensed, OFL) for headlines and scoreboard
+ * numbers, system fonts for all body text.
  */
 @import "tailwindcss" source(none);
 
@@ -18,8 +21,24 @@
 @source "../*/forms.py";
 @source "../*/forms_manage.py";
 
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../vendor/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../vendor/fonts/barlow-condensed-800-latin.woff2") format("woff2");
+}
+
 @theme {
-  /* System fonts only (screens 1.3): Roboto on Android, Segoe UI on Windows, SF on Apple. */
+  /* Body: system fonts (Roboto on Android, Segoe UI on Windows, SF on Apple). */
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Sinhala",
     "Helvetica Neue", Arial, sans-serif;
 
@@ -30,6 +49,21 @@
   --color-phone-soft: var(--color-purple-50);
   --color-walkin: var(--color-amber-800);
   --color-walkin-soft: var(--color-amber-50);
+
+  /* Floodlight palette */
+  --color-pitch-950: #04110a;
+  --color-pitch-900: #08190f;
+  --color-pitch-800: #0d2818;
+  --color-pitch-700: #143a24;
+  --color-pitch-600: #1d4e31;
+  --color-chalk: #f4f6ef;
+  --color-chalk-dim: #e7ebdf;
+  --color-flood-200: #fff1bf;
+  --color-flood-300: #ffe17a;
+  --color-flood-400: #ffcc3d;
+  --color-flood-500: #f2b200;
+  --color-clay-600: #c2410c;
+  --color-clay-700: #9a3412;
 }
 
 @layer base {
@@ -39,6 +73,11 @@
 
   body {
     line-height: 1.6;
+  }
+
+  h1,
+  .font-display {
+    font-synthesis: none;
   }
 
   /* Browsers size a fieldset to its content (min-width: min-content), so a sideways-scrolling
@@ -97,7 +136,7 @@
 
 /* ---- buttons: at least 48 px tall (screens 1.2) ---- */
 @utility btn {
-  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold transition-colors duration-150 disabled:opacity-60;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-base font-semibold transition-colors duration-150 disabled:opacity-60;
 }
 @utility btn-primary {
   @apply btn bg-green-700 text-white shadow-sm hover:bg-green-800 active:bg-green-900;
@@ -126,16 +165,24 @@
 
 /* ---- surfaces ---- */
 @utility card {
-  @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm;
+  @apply rounded-xl border border-slate-200/90 bg-white p-4 shadow-[0_1px_0_rgb(8_25_15/0.04),0_8px_24px_-12px_rgb(8_25_15/0.18)];
 }
 @utility card-link {
   @apply card block transition-colors duration-150 hover:border-green-300 hover:bg-green-50/40;
 }
 @utility page-title {
-  @apply text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl;
+  @apply font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-pitch-900 sm:text-5xl;
 }
 @utility section-title {
-  @apply text-lg font-bold tracking-tight text-slate-900;
+  @apply font-display text-2xl leading-tight font-extrabold tracking-tight text-pitch-900;
+}
+/* Scoreboard numbers: times, prices, references (screens 1.5 formats). */
+@utility score {
+  @apply font-display font-extrabold tabular-nums tracking-tight;
+}
+/* Small label above a heading, in chalk-line style. */
+@utility eyebrow {
+  @apply inline-flex items-center gap-2 text-sm font-semibold text-green-700 before:h-0.5 before:w-6 before:bg-current;
 }
 @utility muted {
   @apply text-slate-600;
@@ -171,7 +218,7 @@
 
 /* ---- time chips: 48 px tall, free = white with green border (screens 1.6) ---- */
 @utility chip {
-  @apply inline-flex min-h-12 flex-col items-center justify-center rounded-xl border-2 border-green-600 bg-white px-3 py-1 text-center font-semibold text-green-900 tabular-nums transition-colors duration-150 hover:bg-green-50;
+  @apply inline-flex min-h-12 flex-col items-center justify-center rounded-lg border-2 border-green-600 bg-white px-3 py-1 text-center font-semibold text-pitch-900 tabular-nums transition-colors duration-150 hover:border-green-700 hover:bg-green-700 hover:text-white;
 }
 @utility chip-off {
   @apply inline-flex min-h-12 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-center text-sm text-slate-500 tabular-nums;
@@ -199,4 +246,191 @@
     var(--color-slate-200) 0 6px,
     var(--color-slate-100) 6px 12px
   );
+}
+
+/* =====================================================================================
+   Landing page scenes (bookings/home.html, pages/for_venues.html)
+   Default styles are the FINAL state, so the page reads fully without animation, in
+   browsers without scroll-driven animations, and with reduced motion. Motion is added only
+   inside @supports / no-preference blocks.
+   ===================================================================================== */
+
+.floodlit {
+  background:
+    radial-gradient(60% 45% at 18% -5%, rgb(255 225 122 / 0.22), transparent 70%),
+    radial-gradient(55% 40% at 85% -8%, rgb(255 225 122 / 0.18), transparent 70%),
+    linear-gradient(180deg, var(--color-pitch-800) 0%, var(--color-pitch-900) 55%, var(--color-pitch-950) 100%);
+}
+/* Mown-turf stripes as an overlay, so the floodlit background underneath stays. */
+.turf-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 64px, transparent 64px 128px),
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.06) 0 2px, transparent 2px 6px);
+}
+
+/* Hero court: a tilted pitch drawn in chalk lines */
+.hero-stage {
+  perspective: 900px;
+  perspective-origin: 50% 0%;
+}
+.hero-court {
+  transform: rotateX(58deg) translateY(-6%);
+  transform-origin: 50% 0%;
+}
+.chalk {
+  fill: none;
+  stroke: var(--color-chalk);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+.beam {
+  background: linear-gradient(180deg, rgb(255 241 191 / 0.35), transparent 75%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  mix-blend-mode: screen;
+}
+
+/* The pitch becomes the timetable (signature scene) */
+.turn-scene {
+  view-timeline-name: --turn;
+}
+/* Without scroll-driven motion the scene is a normal section showing its final state. */
+.turn-sticky {
+  padding-block: 4rem;
+}
+.turn-court {
+  transform: none;
+}
+.turn-lines {
+  opacity: 0.22;
+}
+.turn-slot {
+  opacity: 1;
+  transform: none;
+}
+/* stagger: diagonal sweep across the 3 x 4 grid */
+.turn-slot:nth-child(1) { --i: 0; }
+.turn-slot:nth-child(2) { --i: 1; }
+.turn-slot:nth-child(3) { --i: 2; }
+.turn-slot:nth-child(4) { --i: 1; }
+.turn-slot:nth-child(5) { --i: 2; }
+.turn-slot:nth-child(6) { --i: 3; }
+.turn-slot:nth-child(7) { --i: 2; }
+.turn-slot:nth-child(8) { --i: 3; }
+.turn-slot:nth-child(9) { --i: 4; }
+.turn-slot:nth-child(10) { --i: 3; }
+.turn-slot:nth-child(11) { --i: 4; }
+.turn-slot:nth-child(12) { --i: 5; }
+
+/* Kinetic headline words */
+.word {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    animation: word-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--w, 0s);
+  }
+  .chalk.draw {
+    stroke-dasharray: var(--len, 1200);
+    stroke-dashoffset: var(--len, 1200);
+    animation: chalk-draw 1.6s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+    animation-delay: var(--w, 0.2s);
+  }
+  .beam {
+    animation: beam-on 1.2s ease-out both;
+    animation-delay: var(--w, 0.6s);
+  }
+  .ball-bob {
+    animation: bob 3.2s ease-in-out infinite;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .turn-scene {
+      height: 190vh;
+    }
+    .turn-sticky {
+      position: sticky;
+      top: 4rem;
+      height: calc(100dvh - 4rem);
+      padding-block: 0;
+    }
+    .parallax-far {
+      animation: drift-far linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .parallax-near {
+      animation: drift-near linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .turn-court {
+      animation: court-flatten linear both;
+      animation-timeline: --turn;
+      animation-range: entry 40% cover 55%;
+    }
+    .turn-lines {
+      animation: lines-fade linear both;
+      animation-timeline: --turn;
+      animation-range: cover 30% cover 55%;
+    }
+    .turn-slot {
+      animation: slot-in linear both;
+      animation-timeline: --turn;
+      animation-range: cover calc(35% + var(--i, 0) * 1.5%) cover calc(50% + var(--i, 0) * 1.5%);
+    }
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.45em) skewY(4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chalk-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes beam-on {
+  0% { opacity: 0; }
+  60% { opacity: 1; }
+  70% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes drift-far {
+  to { transform: translateY(18%); }
+}
+@keyframes drift-near {
+  to { transform: translateY(-30%); }
+}
+@keyframes court-flatten {
+  from { transform: rotateX(58deg) scale(0.92); }
+  to { transform: none; }
+}
+@keyframes lines-fade {
+  from { opacity: 0.9; }
+  to { opacity: 0.22; }
+}
+@keyframes slot-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
 }

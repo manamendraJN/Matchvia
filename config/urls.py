@@ -25,6 +25,12 @@ urlpatterns = [
         ),
         name="privacy",
     ),
+    # Landing for venue owners (template only): the owner's story and "List your venue".
+    path(
+        "for-venues/",
+        TemplateView.as_view(template_name="pages/for_venues.html"),
+        name="for_venues",
+    ),
     path(
         "terms/",
         TemplateView.as_view(

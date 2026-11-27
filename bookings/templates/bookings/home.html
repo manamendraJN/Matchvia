@@ -1,33 +1,145 @@
 {% extends "base.html" %}
 {% load i18n matchvia %}
+{# Landing (P1): five scenes. The search form lives in the hero so a player can search at   #}
+{# once; the story follows below. Every scene reads fully with motion off (tailwind.css).    #}
+
+{% block main_width %}max-w-none{% endblock %}
+{% block main_space %}pb-28 md:pb-0{% endblock %}
+{% block messages %}<div class="mx-auto max-w-6xl px-4 pt-4 empty:hidden">{% include "components/messages.html" %}</div>{% endblock %}
 
 {% block content %}
-  <section class="space-y-6">
-    <div class="relative overflow-hidden rounded-3xl bg-green-800 px-5 py-7 text-white shadow-sm">
-      <span class="pointer-events-none absolute -top-10 -right-10 size-40 rounded-full border-[18px] border-white/10" aria-hidden="true"></span>
-      <span class="pointer-events-none absolute right-16 -bottom-14 size-28 rounded-full border-[14px] border-white/5" aria-hidden="true"></span>
-      <p class="relative text-sm font-semibold text-green-200">{% translate "Futsal and indoor cricket" %}</p>
-      <h1 class="relative mt-1 text-3xl leading-tight font-extrabold tracking-tight">
-        {% translate "Book your court." %}<br>
-        <span class="text-green-200">{% translate "Bring your team." %}</span>
-      </h1>
-      <p class="relative mt-3 max-w-xs text-sm text-green-50">{% translate "See free times at venues near you and book in under a minute. Pay at the venue." %}</p>
+  {# ===================== Scene 1: the hook ===================== #}
+  <section class="floodlit turf-texture relative isolate overflow-hidden text-white" aria-labelledby="hero-title">
+    {# far layer: floodlight masts and beams #}
+    <div class="parallax-far pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="beam absolute -top-10 left-[4%] h-[85%] w-[42%] [--w:0.5s]"></div>
+      <div class="beam absolute -top-10 right-[2%] h-[80%] w-[40%] [--w:0.8s]"></div>
+      <svg viewBox="0 0 40 200" class="absolute top-0 left-[18%] h-48 w-10 text-pitch-600 md:h-64"><rect x="18" y="20" width="4" height="180" fill="currentColor"/><rect x="2" y="2" width="36" height="22" rx="3" fill="#1d4e31"/><g fill="#ffe17a"><circle cx="10" cy="9" r="3"/><circle cx="20" cy="9" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="10" cy="17" r="3"/><circle cx="20" cy="17" r="3"/><circle cx="30" cy="17" r="3"/></g></svg>
+      <svg viewBox="0 0 40 200" class="absolute top-0 right-[16%] h-40 w-10 text-pitch-600 md:h-56"><rect x="18" y="20" width="4" height="180" fill="currentColor"/><rect x="2" y="2" width="36" height="22" rx="3" fill="#1d4e31"/><g fill="#ffe17a"><circle cx="10" cy="9" r="3"/><circle cx="20" cy="9" r="3"/><circle cx="30" cy="9" r="3"/><circle cx="10" cy="17" r="3"/><circle cx="20" cy="17" r="3"/><circle cx="30" cy="17" r="3"/></g></svg>
+    </div>
+    {# middle layer: the tilted court #}
+    <div class="hero-stage pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[46%] md:h-[58%]" aria-hidden="true">
+      <div class="hero-court mx-auto h-full w-[min(100%,64rem)] opacity-35 md:opacity-45">
+        {% include "components/court_lines.html" %}
+      </div>
+    </div>
+    {# near layer: the ball #}
+    <div class="parallax-near pointer-events-none absolute right-[3%] bottom-[3%] -z-10 hidden lg:block" aria-hidden="true">
+      <div class="ball-bob flex size-20 items-center justify-center rounded-full bg-chalk text-pitch-900 shadow-[0_18px_40px_rgb(0_0_0/0.45)]">{% icon "ball" "size-16" %}</div>
     </div>
 
-    {% if next_game %}
-      <a href="{% url 'booking_detail' next_game.display_reference %}" class="card-link flex items-center gap-4 border-green-200 bg-green-50">
-        <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-green-700 text-white">{% icon "calendar-check" "size-6" %}</span>
-        <span class="min-w-0 flex-1">
-          <span class="block text-sm font-semibold text-green-800">{% translate "Next game" %}</span>
-          <span class="block truncate font-semibold">{{ next_game.start_at|day }}, {{ next_game.start_at|time12 }} · {{ next_game.venue.name }}</span>
-        </span>
-        {% icon "chevron-right" "size-5 text-green-700" %}
-      </a>
-    {% endif %}
+    <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pt-10 pb-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-12 md:pt-20 md:pb-28">
+      <div class="space-y-5">
+        <p class="eyebrow text-flood-300">{% translate "Futsal and indoor cricket" %}</p>
+        <h1 id="hero-title" class="font-display text-[3.4rem] leading-[0.88] font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+          <span class="word [--w:0.05s]">{% translate "Book your court." %}</span><br>
+          <span class="word text-flood-400 [--w:0.25s]">{% translate "Bring your team." %}</span>
+        </h1>
+        <p class="max-w-md text-lg text-chalk-dim">{% translate "See real free times at futsal and indoor cricket venues near you, book in a few taps and pay at the venue." %}</p>
+        {% if next_game %}
+          <a href="{% url 'booking_detail' next_game.display_reference %}" class="flex max-w-md items-center gap-4 rounded-xl border border-white/15 bg-white/10 p-4 backdrop-blur transition-colors duration-150 hover:bg-white/15">
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-flood-400 text-pitch-900">{% icon "calendar-check" "size-6" %}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-semibold text-flood-300">{% translate "Next game" %}</span>
+              <span class="block truncate font-semibold">{{ next_game.start_at|day }}, {{ next_game.start_at|time12 }} · {{ next_game.venue.name }}</span>
+            </span>
+            {% icon "chevron-right" "size-5 text-flood-300" %}
+          </a>
+        {% endif %}
+        <a href="{% url 'for_venues' %}" class="inline-flex items-center gap-2 font-semibold text-flood-300 underline decoration-flood-300/40 underline-offset-4 hover:decoration-flood-300">{% icon "home" "size-5" %}{% translate "I run a venue" %}{% icon "chevron-right" "size-4" %}</a>
+      </div>
 
-    <div class="card p-5">
-      <h2 class="section-title mb-4">{% translate "Find a free court" %}</h2>
-      {% include "bookings/_search_form.html" %}
+      <div id="find" class="scroll-mt-24 rounded-xl bg-white p-5 text-slate-900 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)] ring-1 ring-black/5 sm:p-6">
+        <h2 class="section-title mb-4">{% translate "Find a free court" %}</h2>
+        {% include "bookings/_search_form.html" %}
+      </div>
     </div>
+  </section>
+
+  {# ===================== Scene 2: the turn (signature) ===================== #}
+  <section class="turn-scene relative bg-pitch-900 text-white" aria-labelledby="turn-title">
+    <div class="turn-sticky flex flex-col items-center justify-center gap-6 overflow-hidden px-4">
+      <div class="max-w-2xl text-center">
+        <h2 id="turn-title" class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-7xl">{% translate "No more calling around." %}</h2>
+        <p class="mt-3 text-lg text-chalk-dim">{% translate "Every court, every free time, live. Tap one and it's yours." %}</p>
+      </div>
+      <div class="hero-stage w-full max-w-3xl">
+        <div class="turn-court relative aspect-[5/3] w-full">
+          <div class="turn-lines absolute inset-0">{% include "components/court_lines.html" %}</div>
+          {# the court's lines become the timetable: three courts, four times #}
+          <div class="absolute inset-[6%] grid grid-cols-3 gap-2 sm:gap-3" role="img" aria-label="{% translate 'Example timetable: three courts with free and booked times' %}">
+            {% for row in "1234" %}
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950/80 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t1 %} pm</span><span class="text-[10px] text-chalk-dim sm:text-xs">{% translate "Court 1 · free" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border border-white/15 bg-white/5 text-center"><span class="score text-lg leading-none text-white/40 line-through sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t2 %} pm</span><span class="text-[10px] text-white/50 sm:text-xs">{% translate "Court 2 · booked" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950/80 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t3 %} pm</span><span class="text-[10px] text-chalk-dim sm:text-xs">{% translate "Court 3 · free" %}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {# ===================== Scene 3: the experience, two lanes ===================== #}
+  <section class="bg-chalk" aria-labelledby="lanes-title">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="eyebrow">{% translate "How it works" %}</p>
+      <h2 id="lanes-title" class="mt-2 font-display text-5xl leading-[0.9] font-extrabold tracking-tight text-pitch-900 md:text-6xl">{% translate "Two sides of every game." %}</h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <article class="reveal relative overflow-hidden rounded-xl border border-slate-200 bg-white p-6 md:p-8">
+          <span class="badge-green">{% icon "user" "size-3.5" %}{% translate "For players" %}</span>
+          <h3 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-pitch-900">{% translate "From group chat to court in a few taps." %}</h3>
+          <ol class="mt-6 space-y-4">
+            <li class="flex gap-4"><span class="score flex size-10 shrink-0 items-center justify-center rounded-lg bg-pitch-900 text-xl text-flood-400">1</span><span><b class="block">{% translate "Pick your game" %}</b><span class="text-slate-600">{% translate "Futsal or indoor cricket, your area, your day and time." %}</span></span></li>
+            <li class="flex gap-4"><span class="score flex size-10 shrink-0 items-center justify-center rounded-lg bg-pitch-900 text-xl text-flood-400">2</span><span><b class="block">{% translate "See real free times" %}</b><span class="text-slate-600">{% translate "Every free court near you, with the price." %}</span></span></li>
+            <li class="flex gap-4"><span class="score flex size-10 shrink-0 items-center justify-center rounded-lg bg-pitch-900 text-xl text-flood-400">3</span><span><b class="block">{% translate "Confirm and play" %}</b><span class="text-slate-600">{% translate "You get an SMS confirmation. Pay at the venue." %}</span></span></li>
+          </ol>
+          <a href="#find" class="btn-primary mt-8">{% icon "search" "size-5" %}{% translate "Find a court" %}</a>
+        </article>
+        <article class="reveal relative overflow-hidden rounded-xl bg-pitch-900 p-6 text-white md:p-8">
+          <span class="badge bg-flood-400 text-pitch-900">{% icon "home" "size-3.5" %}{% translate "For venues" %}</span>
+          <h3 class="mt-3 font-display text-3xl font-extrabold tracking-tight">{% translate "Every court. One calendar." %}</h3>
+          <div class="mt-6 grid grid-cols-[3rem_repeat(3,minmax(0,1fr))] gap-1.5 text-xs" aria-hidden="true">
+            <span></span><b class="text-center text-chalk-dim">{% translate "Court 1" %}</b><b class="text-center text-chalk-dim">{% translate "Court 2" %}</b><b class="text-center text-chalk-dim">{% translate "Court 3" %}</b>
+            <span class="score pt-2 text-right text-sm text-chalk-dim">6 pm</span><span class="rounded-md border-l-4 border-blue-400 bg-blue-400/15 p-1.5 font-semibold">{% translate "Online" %}</span><span class="rounded-md border-l-4 border-purple-400 bg-purple-400/15 p-1.5 font-semibold">{% translate "Phone" %}</span><span class="rounded-md border border-dashed border-white/20"></span>
+            <span class="score pt-2 text-right text-sm text-chalk-dim">7 pm</span><span class="rounded-md border border-dashed border-white/20"></span><span class="rounded-md border-l-4 border-amber-400 bg-amber-400/15 p-1.5 font-semibold">{% translate "Walk-in" %}</span><span class="rounded-md border-l-4 border-blue-400 bg-blue-400/15 p-1.5 font-semibold">{% translate "Online" %}</span>
+            <span class="score pt-2 text-right text-sm text-chalk-dim">8 pm</span><span class="rounded-md border-l-4 border-purple-400 bg-purple-400/15 p-1.5 font-semibold">{% translate "WhatsApp" %}</span><span class="rounded-md border border-dashed border-white/20"></span><span class="rounded-md border border-dashed border-white/20"></span>
+          </div>
+          <p class="mt-6 text-chalk-dim">{% translate "Online, phone, WhatsApp and walk-in bookings land in one live calendar your whole team can use." %}</p>
+          <a href="{% url 'for_venues' %}" class="btn mt-6 bg-flood-400 text-pitch-900 hover:bg-flood-300">{% translate "See how venues use it" %}{% icon "chevron-right" "size-5" %}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {# ===================== Scene 4: the proof (scoreboard) ===================== #}
+  <section class="floodlit relative overflow-hidden text-white" aria-labelledby="proof-title">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <h2 id="proof-title" class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-6xl">{% translate "Built for match night." %}</h2>
+      <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal rounded-xl border border-flood-400/40 bg-pitch-950/60 p-5 lg:col-span-2 lg:row-span-2">
+          <p class="score text-7xl leading-none text-flood-400 md:text-8xl">0</p>
+          <p class="mt-2 font-display text-3xl font-extrabold">{% translate "double bookings" %}</p>
+          <p class="mt-2 max-w-sm text-chalk-dim">{% translate "Two bookings can never take the same court at the same time. The system refuses it, every time." %}</p>
+        </div>
+        <div class="reveal rounded-xl border border-white/10 bg-white/5 p-5"><span class="text-flood-400">{% icon "phone" "size-7" %}</span><p class="mt-3 font-semibold">{% translate "SMS confirmation, and a reminder before kick-off" %}</p></div>
+        <div class="reveal rounded-xl border border-white/10 bg-white/5 p-5"><span class="text-flood-400">{% icon "clock" "size-7" %}</span><p class="mt-3 font-semibold">{% translate "Free cancellation until each venue's deadline" %}</p></div>
+        <div class="reveal rounded-xl border border-white/10 bg-white/5 p-5"><span class="text-flood-400">{% icon "repeat" "size-7" %}</span><p class="mt-3 font-semibold">{% translate "The same slot every week for your team" %}</p></div>
+        <div class="reveal rounded-xl border border-white/10 bg-white/5 p-5"><span class="text-flood-400">{% icon "banknote" "size-7" %}</span><p class="mt-3 font-semibold">{% translate "Pay at the venue. No card needed" %}</p></div>
+      </div>
+    </div>
+  </section>
+
+  {# ===================== Scene 5: the invitation ===================== #}
+  <section class="grid md:grid-cols-2" aria-label="{% translate 'Get started' %}">
+    <a href="#find" class="group flex min-h-64 flex-col justify-between gap-6 bg-green-700 p-8 text-white transition-colors duration-200 hover:bg-green-800 md:p-12">
+      <span class="eyebrow text-green-100">{% translate "Players" %}</span>
+      <span class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-6xl">{% translate "I want to play." %}</span>
+      <span class="inline-flex items-center gap-2 font-semibold">{% translate "Find a court" %}<span class="transition-transform duration-200 group-hover:translate-x-1">{% icon "chevron-right" "size-5" %}</span></span>
+    </a>
+    <a href="{% url 'for_venues' %}" class="group flex min-h-64 flex-col justify-between gap-6 bg-pitch-950 p-8 text-white transition-colors duration-200 hover:bg-pitch-900 md:p-12">
+      <span class="eyebrow text-flood-300">{% translate "Venue owners" %}</span>
+      <span class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-6xl">{% translate "I run a venue." %}</span>
+      <span class="inline-flex items-center gap-2 font-semibold text-flood-300">{% translate "List your venue" %}<span class="transition-transform duration-200 group-hover:translate-x-1">{% icon "chevron-right" "size-5" %}</span></span>
+    </a>
   </section>
 {% endblock %}
