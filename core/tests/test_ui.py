@@ -99,3 +99,13 @@ def test_hidden_choice_inputs_are_anchored_to_their_labels():
     assert re.search(r"label:has\(> \.sr-only\),[^{]*\{\s*position: relative;", source)
     for name in ("pill", "segment", "choice"):
         assert re.search(rf"@utility {name} \{{\s*@apply relative ", source), name
+
+
+def test_every_icon_used_in_a_template_exists():
+    """Regression: an unknown icon name crashed the landing page."""
+    used = set()
+    for root in ("templates", "accounts", "bookings", "venues", "teams", "adminpanel", "core"):
+        for path in (Path(settings.BASE_DIR) / root).rglob("*.html"):
+            used |= set(re.findall(r'\{% icon "([a-z0-9-]+)"', path.read_text(encoding="utf-8")))
+    assert used, "no icons found"
+    assert sorted(used - set(ICONS)) == []

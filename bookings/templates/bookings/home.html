@@ -114,9 +114,15 @@
         </div>
 
         {# Phone mock-up of the venue page (P3) #}
-        <div class="reveal relative mx-auto w-full max-w-[19rem]" aria-hidden="true">
-          <div class="absolute -inset-8 -z-10 rounded-full bg-green-700/10 blur-2xl"></div>
-          <div class="overflow-hidden rounded-[2.4rem] border-[10px] border-pitch-950 bg-chalk shadow-[0_40px_80px_-30px_rgb(8_25_15/0.55)]">
+        <div class="reveal relative px-3 py-10 sm:px-10 md:py-14" aria-hidden="true">
+          <div class="floodlit absolute inset-0 overflow-hidden rounded-2xl">
+            <span class="absolute inset-[10%] opacity-15">{% include "components/court_lines.html" %}</span>
+          </div>
+          <div class="absolute right-2 bottom-8 z-20 max-w-[15rem] rounded-lg bg-white p-3 text-xs leading-snug shadow-[0_18px_40px_-12px_rgb(8_25_15/0.5)] ring-1 ring-black/5 sm:right-4 md:bottom-16">
+            <p class="mb-1 flex items-center justify-between font-semibold text-slate-500"><span class="flex items-center gap-1.5">{% icon "message" "size-3.5 text-green-700" %}SMS · Matchvia</span><span>{% translate "now" %}</span></p>
+            <p class="text-pitch-900">{% translate "Booking confirmed: Arena X, Court 1, 7:00 pm. Pay at the venue." %}</p>
+          </div>
+          <div class="relative z-10 mx-auto w-full max-w-[17rem] overflow-hidden rounded-[2.4rem] border-[10px] border-pitch-950 bg-chalk ring-1 ring-white/20 shadow-[0_40px_80px_-24px_rgb(0_0_0/0.7)] md:[transform:perspective(1600px)_rotateY(-7deg)_rotateX(2deg)]">
             <div class="floodlit relative h-24 overflow-hidden">
               <span class="absolute inset-3 opacity-40">{% include "components/court_lines.html" %}</span>
             </div>
@@ -150,11 +156,24 @@
       {# ---------- Venues (mirrored) ---------- #}
       <div class="mt-16 grid items-center gap-10 border-t border-slate-300/70 pt-12 md:mt-24 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:gap-16 md:pt-16">
         {# Browser mock-up of the venue dashboard (V8) #}
-        <div class="reveal order-2 md:order-1" aria-hidden="true">
-          <div class="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-[0_40px_80px_-30px_rgb(8_25_15/0.45)]">
-            <div class="flex items-center gap-1.5 border-b border-slate-200 bg-slate-100 px-3 py-2">
-              <span class="size-2.5 rounded-full bg-slate-300"></span><span class="size-2.5 rounded-full bg-slate-300"></span><span class="size-2.5 rounded-full bg-slate-300"></span>
-              <span class="ml-3 truncate rounded bg-white px-2 py-0.5 text-[10px] text-slate-500">matchvia · {% translate "Venue dashboard" %}</span>
+        <div class="reveal relative order-2 px-3 py-10 sm:px-8 md:order-1 md:py-14" aria-hidden="true">
+          {# stage: a floodlit panel with faint court lines behind the window #}
+          <div class="floodlit absolute inset-0 overflow-hidden rounded-2xl">
+            <span class="absolute inset-[10%] opacity-15">{% include "components/court_lines.html" %}</span>
+          </div>
+          {# floating events: the product doing its work #}
+          <div class="absolute -top-4 right-2 z-20 flex items-center gap-3 rounded-lg bg-white py-2.5 pr-4 pl-3 shadow-[0_18px_40px_-12px_rgb(8_25_15/0.5)] ring-1 ring-black/5 sm:right-6">
+            <span class="flex size-8 items-center justify-center rounded-md bg-blue-600 text-white">{% icon "globe" "size-4" %}</span>
+            <span class="text-xs leading-tight"><b class="block text-pitch-900">{% translate "New online booking" %}</b><span class="text-slate-600">Lions FC · 7:00 pm · {% translate "Court 3" %}</span></span>
+          </div>
+          <div class="absolute -bottom-4 left-2 z-20 flex items-center gap-3 rounded-lg bg-pitch-950 py-2.5 pr-4 pl-3 text-white shadow-[0_18px_40px_-12px_rgb(0_0_0/0.6)] ring-1 ring-white/10 sm:left-6">
+            <span class="flex size-8 items-center justify-center rounded-md bg-flood-400 text-pitch-900">{% icon "bell" "size-4" %}</span>
+            <span class="text-xs leading-tight"><b class="block">{% translate "Reminder SMS sent" %}</b><span class="text-chalk-dim">Team Kasun · 6:00 pm</span></span>
+          </div>
+          <div class="relative z-10 overflow-hidden rounded-xl border border-white/10 bg-white shadow-[0_40px_80px_-24px_rgb(0_0_0/0.65)] md:[transform:perspective(1600px)_rotateY(7deg)_rotateX(2deg)]">
+            <div class="flex items-center gap-1.5 border-b border-slate-800 bg-pitch-950 px-3 py-2">
+              <span class="size-2.5 rounded-full bg-white/20"></span><span class="size-2.5 rounded-full bg-white/20"></span><span class="size-2.5 rounded-full bg-white/20"></span>
+              <span class="ml-3 truncate rounded bg-white/10 px-2 py-0.5 text-[10px] text-chalk-dim">matchvia · {% translate "Venue dashboard" %}</span>
             </div>
             <div class="space-y-3 p-4">
               <div class="floodlit flex items-center justify-between rounded-lg px-4 py-3 text-white">
@@ -171,15 +190,15 @@
                 <span class="score pt-1 text-right text-xs text-slate-500">6 pm</span>
                 <span class="rounded-md border-l-4 border-blue-600 bg-blue-50 p-1.5"><b class="block text-slate-800">Team Kasun</b><span class="text-blue-800">{% translate "Online" %}</span></span>
                 <span class="rounded-md border-l-4 border-purple-600 bg-purple-50 p-1.5"><b class="block text-slate-800">Ruwan</b><span class="text-purple-800">{% translate "Phone" %}</span></span>
-                <span class="rounded-md border border-dashed border-slate-300"></span>
+                <span class="flex items-center justify-center rounded-md border border-dashed border-slate-300 text-[10px] font-semibold text-slate-400">+ {% translate "free" %}</span>
                 <span class="score pt-1 text-right text-xs text-slate-500">7 pm</span>
-                <span class="rounded-md border border-dashed border-slate-300"></span>
+                <span class="flex items-center justify-center rounded-md border border-dashed border-slate-300 text-[10px] font-semibold text-slate-400">+ {% translate "free" %}</span>
                 <span class="rounded-md border-l-4 border-amber-500 bg-amber-50 p-1.5"><b class="block text-slate-800">Amal</b><span class="text-amber-800">{% translate "Walk-in" %}</span></span>
                 <span class="rounded-md border-l-4 border-blue-600 bg-blue-50 p-1.5"><b class="block text-slate-800">Lions FC</b><span class="text-blue-800">{% translate "Online" %}</span></span>
                 <span class="score pt-1 text-right text-xs text-slate-500">8 pm</span>
                 <span class="rounded-md border-l-4 border-purple-600 bg-purple-50 p-1.5"><b class="block text-slate-800">Dilan</b><span class="text-purple-800">WhatsApp</span></span>
                 <span class="striped rounded-md border-l-4 border-slate-500 p-1.5"><b class="block text-slate-700">{% translate "Blocked" %}</b><span class="text-slate-600">{% translate "Repairs" %}</span></span>
-                <span class="rounded-md border border-dashed border-slate-300"></span>
+                <span class="flex items-center justify-center rounded-md border border-dashed border-slate-300 text-[10px] font-semibold text-slate-400">+ {% translate "free" %}</span>
               </div>
             </div>
           </div>
