@@ -39,9 +39,9 @@ Story IDs (`US-xx`) and rule IDs (`BR-xx`) refer to [requirements.md](requiremen
 
 - Server-rendered pages; HTMX swaps only the part that changes. Target under 300 KB for the first
   load excluding photos (NFR-02).
-- **System fonts for all body text** (Roboto on Android; Android's built-in Noto Sans Sinhala later).
-  One self-hosted display face, Barlow Condensed (OFL, about 44 KB, preloaded, no CDN), is used
-  only for headlines and scoreboard numbers (decision log, 27 Nov 2026).
+- **Two self-hosted fonts (OFL, no CDN), about 85 KB together:** Unbounded for headlines, times and
+  prices; Onest for all other text. System fonts are the fallback, and Android's built-in Noto Sans
+  Sinhala covers Sinhala later (decision log, 27 Nov 2026).
 - Photos: one cover image at mobile size, others lazy-loaded; no auto-playing carousels.
 - **The map is "tap to load"** on the venue page, because map tiles are heavy. A "Directions" button
   opens the phone's maps app with the venue's coordinates instead.
@@ -84,8 +84,8 @@ Words: "court" (not "pitch" or "resource"), "booking" (not "reservation"), "walk
 A match night under floodlights. The court's chalk line markings are the graphic language
 (drawn courts, the timetable grid). Palette: pitch-night greens for dark bands and the matchday
 header, Turf green for main actions, Chalk for light backgrounds, Floodlight amber for
-scoreboard numbers and highlights, Clay for alerts. Headlines and times/prices use the display
-face; everything else uses system fonts. Landing page (P1) tells the story in five scenes: the
+scoreboard numbers and highlights, Clay for alerts. Headlines and times/prices use Unbounded;
+everything else uses Onest. Landing page (P1) tells the story in five scenes: the
 hook (floodlit hero with the search form inside it), the turn (the pitch becomes the timetable),
 two lanes (players, venues), the proof (real features as a scoreboard) and the invitation (two
 doors). A "For venues" page tells the owner's story. Motion is native CSS only; every scene

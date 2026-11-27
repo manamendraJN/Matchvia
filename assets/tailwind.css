@@ -8,8 +8,8 @@
  * Design rules: docs/screens.md section 1 (48 px targets, colour always with text or an icon,
  * body line height 1.6 for Sinhala later). Visual identity "Floodlight" (decision log, 27 Nov
  * 2026): a match night under floodlights; the court's chalk line markings are the graphic
- * language; one self-hosted display face (Barlow Condensed, OFL) for headlines and scoreboard
- * numbers, system fonts for all body text.
+ * language; Unbounded (OFL, self-hosted) for headlines and scoreboard numbers, Onest (OFL,
+ * self-hosted) for all other text.
  */
 @import "tailwindcss" source(none);
 
@@ -22,25 +22,26 @@
 @source "../*/forms_manage.py";
 
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Unbounded";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 600 800;
   font-display: swap;
-  src: url("../vendor/fonts/barlow-condensed-600-latin.woff2") format("woff2");
+  src: url("../vendor/fonts/unbounded-var-latin.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Barlow Condensed";
+  font-family: "Onest";
   font-style: normal;
-  font-weight: 800;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../vendor/fonts/barlow-condensed-800-latin.woff2") format("woff2");
+  src: url("../vendor/fonts/onest-var-latin.woff2") format("woff2");
 }
 
 @theme {
-  /* Body: system fonts (Roboto on Android, Segoe UI on Windows, SF on Apple). */
-  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Sinhala",
-    "Helvetica Neue", Arial, sans-serif;
+  /* Headlines, times and prices: Unbounded. Everything else: Onest. Both self-hosted (OFL).
+     System fonts stay as fallbacks, and Noto Sans Sinhala for Sinhala text later. */
+  --font-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --font-sans: "Onest", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Sinhala", "Helvetica Neue", Arial, sans-serif;
 
   /* Booking sources and states (screens 1.6), always shown with a label or icon too. */
   --color-online: var(--color-blue-700);
@@ -171,14 +172,14 @@
   @apply card block transition-colors duration-150 hover:border-green-300 hover:bg-green-50/40;
 }
 @utility page-title {
-  @apply font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-pitch-900 sm:text-5xl;
+  @apply font-display text-[1.7rem] leading-[1.08] font-extrabold tracking-tight text-pitch-900 sm:text-[2.1rem];
 }
 @utility section-title {
-  @apply font-display text-2xl leading-tight font-extrabold tracking-tight text-pitch-900;
+  @apply font-display text-lg leading-tight font-bold tracking-tight text-pitch-900;
 }
 /* Scoreboard numbers: times, prices, references (screens 1.5 formats). */
 @utility score {
-  @apply font-display font-extrabold tabular-nums tracking-tight;
+  @apply font-display font-semibold whitespace-nowrap tabular-nums tracking-tight;
 }
 /* Small label above a heading, in chalk-line style. */
 @utility eyebrow {
@@ -218,7 +219,7 @@
 
 /* ---- time chips: 48 px tall, free = white with green border (screens 1.6) ---- */
 @utility chip {
-  @apply inline-flex min-h-12 flex-col items-center justify-center rounded-lg border-2 border-green-600 bg-white px-3 py-1 text-center font-semibold text-pitch-900 tabular-nums transition-colors duration-150 hover:border-green-700 hover:bg-green-700 hover:text-white;
+  @apply inline-flex min-h-12 flex-col items-center justify-center rounded-lg border-2 border-green-600 bg-white px-1.5 py-1 text-center font-semibold text-pitch-900 tabular-nums transition-colors duration-150 hover:border-green-700 hover:bg-green-700 hover:text-white;
 }
 @utility chip-off {
   @apply inline-flex min-h-12 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-1 text-center text-sm text-slate-500 tabular-nums;

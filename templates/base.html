@@ -12,7 +12,7 @@
   <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
   <link rel="icon" type="image/png" sizes="192x192" href="{% static 'icons/icon-192.png' %}">
   <link rel="apple-touch-icon" href="{% static 'icons/icon-192.png' %}">
-  <link rel="preload" href="{% static 'vendor/fonts/barlow-condensed-800-latin.woff2' %}" as="font" type="font/woff2" crossorigin nonce="{{ csp_nonce }}">
+  <link rel="preload" href="{% static 'vendor/fonts/unbounded-var-latin.woff2' %}" as="font" type="font/woff2" crossorigin nonce="{{ csp_nonce }}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}" nonce="{{ csp_nonce }}">
   <script src="{% static 'vendor/htmx/htmx.min.js' %}" nonce="{{ csp_nonce }}" defer></script>
   <script src="{% static 'js/app.js' %}" nonce="{{ csp_nonce }}" defer></script>
@@ -27,7 +27,7 @@
 
   <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
     <div class="mx-auto flex h-16 w-full {% block header_width %}max-w-5xl{% endblock %} items-center justify-between gap-4 px-4">
-      <a href="{% url 'home' %}" class="flex items-center gap-2 rounded-lg font-display text-2xl font-extrabold tracking-tight text-pitch-900">
+      <a href="{% url 'home' %}" class="flex items-center gap-2 rounded-lg font-display text-lg font-extrabold tracking-tight text-pitch-900">
         <span class="flex size-9 items-center justify-center rounded-lg bg-pitch-900 text-flood-400 shadow-sm">{% icon "ball" "size-5" %}</span>
         Matchvia
       </a>

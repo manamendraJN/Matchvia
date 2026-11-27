@@ -5,9 +5,9 @@
      hx-trigger="every 30s" hx-swap="outerHTML">
   {# Daily summary (C6) as three small stats. #}
   <dl class="mb-4 grid grid-cols-3 overflow-hidden rounded-xl bg-pitch-900 text-center text-white">
-    <div class="border-r border-white/10 px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Bookings" %}</dt><dd class="score text-3xl leading-tight text-flood-400">{{ cal.summary.bookings }}</dd></div>
-    <div class="border-r border-white/10 px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Expected" %}</dt><dd class="score text-2xl leading-tight text-flood-400 sm:text-3xl">{{ cal.summary.expected_lkr|lkr }}</dd></div>
-    <div class="px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Free peak slots" %}</dt><dd class="score text-3xl leading-tight text-flood-400">{{ cal.summary.free_peak_slots }}</dd></div>
+    <div class="border-r border-white/10 px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Bookings" %}</dt><dd class="score text-xl leading-tight text-flood-400">{{ cal.summary.bookings }}</dd></div>
+    <div class="border-r border-white/10 px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Expected" %}</dt><dd class="score text-lg leading-tight text-flood-400 sm:text-xl">{{ cal.summary.expected_lkr|lkr }}</dd></div>
+    <div class="px-2 py-3"><dt class="text-xs text-chalk-dim">{% translate "Free peak slots" %}</dt><dd class="score text-xl leading-tight text-flood-400">{{ cal.summary.free_peak_slots }}</dd></div>
   </dl>
   <p class="sr-only">
     {% blocktranslate count n=cal.summary.bookings %}{{ n }} booking{% plural %}{{ n }} bookings{% endblocktranslate %}
@@ -28,7 +28,7 @@
         <thead>
           <tr>
             <th class="sticky left-0 z-10 w-16 bg-slate-50"></th>
-            {% for court in cal.courts %}<th class="min-w-32 px-1 py-2 text-left font-display text-xl font-extrabold text-pitch-900">{{ court.name }}</th>{% endfor %}
+            {% for court in cal.courts %}<th class="min-w-32 px-1 py-2 text-left font-display text-base font-extrabold text-pitch-900">{{ court.name }}</th>{% endfor %}
           </tr>
         </thead>
         <tbody>

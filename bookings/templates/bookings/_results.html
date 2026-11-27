@@ -14,7 +14,7 @@
             <span class="floodlit relative size-16 shrink-0 overflow-hidden rounded-lg" aria-hidden="true"><span class="absolute inset-1.5 opacity-60">{% include "components/court_lines.html" %}</span></span>
           {% endif %}
           <span class="min-w-0 flex-1">
-            <span class="block truncate font-display text-2xl leading-tight font-extrabold text-pitch-900">{{ result.venue.name }}</span>
+            <span class="block truncate font-display text-lg leading-tight font-extrabold text-pitch-900">{{ result.venue.name }}</span>
             <span class="flex items-center gap-1 text-sm text-slate-600">{% icon "map-pin" "size-4 shrink-0" %}{{ result.venue.area }}</span>
             {% if result.min_price is not None %}<span class="block text-sm font-semibold text-green-800">{% blocktranslate with price=result.min_price|lkr %}from {{ price }}{% endblocktranslate %}</span>{% endif %}
           </span>
@@ -28,7 +28,7 @@
               {% for cs in result.slots|slice:":6" %}
                 <li>
                   <a href="{% url 'book_review' %}?court={{ cs.court.pk }}&amp;start={{ cs.slot.start|date:'Y-m-d\TH:i' }}" class="chip w-full">
-                    <span class="score text-lg leading-tight">{{ cs.slot.start|time12 }}{% if cs.slot.is_next_day %} <span class="font-normal">({% translate "next day" %})</span>{% endif %}</span>
+                    <span class="score text-sm leading-tight">{{ cs.slot.start|time12 }}{% if cs.slot.is_next_day %} <span class="font-normal">({% translate "next day" %})</span>{% endif %}</span>
                     <span class="text-xs font-normal text-slate-600">{{ cs.court.name }} · {{ cs.slot.price_lkr|lkr }}</span>
                   </a>
                 </li>

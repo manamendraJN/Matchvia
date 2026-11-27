@@ -31,7 +31,7 @@
     <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pt-10 pb-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-12 md:pt-20 md:pb-28">
       <div class="hero-copy relative space-y-5">
         <p class="eyebrow text-flood-300">{% translate "Futsal and indoor cricket" %}</p>
-        <h1 id="hero-title" class="font-display text-[3.4rem] leading-[0.88] font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
+        <h1 id="hero-title" class="font-display text-[2.3rem] leading-[1.04] font-extrabold tracking-tight sm:text-5xl md:text-[2.2rem] lg:text-[2.85rem]">
           <span class="word [--w:0.05s]">{% translate "Book your court." %}</span><br>
           <span class="word text-flood-400 [--w:0.25s]">{% translate "Bring your team." %}</span>
         </h1>
@@ -60,7 +60,7 @@
   <section class="turn-scene relative bg-pitch-900 text-white" aria-labelledby="turn-title">
     <div class="turn-sticky flex flex-col items-center justify-center gap-6 overflow-hidden px-4">
       <div class="max-w-2xl text-center">
-        <h2 id="turn-title" class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-7xl">{% translate "No more calling around." %}</h2>
+        <h2 id="turn-title" class="font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-tight md:text-5xl">{% translate "No more calling around." %}</h2>
         <p class="mt-3 text-lg text-chalk-dim">{% translate "Every court, every free time, live. Tap one and it's yours." %}</p>
       </div>
       <div class="hero-stage w-full max-w-3xl">
@@ -69,9 +69,9 @@
           {# the court's lines become the timetable: three courts, four times #}
           <div class="absolute inset-[6%] grid grid-cols-3 gap-2 sm:gap-3" role="img" aria-label="{% translate 'Example timetable: three courts with free and booked times' %}">
             {% for row in "1234" %}
-              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t1 %} pm</span><span class="text-[10px] font-semibold text-chalk sm:text-xs">{% translate "Court 1 · free" %}</span></div>
-              <div class="turn-slot flex flex-col items-center justify-center rounded-md border border-white/20 bg-pitch-800 text-center"><span class="score text-lg leading-none text-white/70 line-through decoration-2 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t2 %} pm</span><span class="text-[10px] font-semibold text-white/80 sm:text-xs">{% translate "Court 2 · booked" %}</span></div>
-              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t3 %} pm</span><span class="text-[10px] font-semibold text-chalk sm:text-xs">{% translate "Court 3 · free" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950 text-center"><span class="score text-sm leading-tight text-flood-300 sm:text-lg">{% cycle "5:00" "6:00" "7:00" "8:00" as t1 %} pm</span><span class="text-[10px] font-semibold text-chalk sm:text-xs">{% translate "Court 1 · free" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border border-white/20 bg-pitch-800 text-center"><span class="score text-sm leading-tight text-white/70 line-through decoration-2 sm:text-lg">{% cycle "5:00" "6:00" "7:00" "8:00" as t2 %} pm</span><span class="text-[10px] font-semibold text-white/80 sm:text-xs">{% translate "Court 2 · booked" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950 text-center"><span class="score text-sm leading-tight text-flood-300 sm:text-lg">{% cycle "5:00" "6:00" "7:00" "8:00" as t3 %} pm</span><span class="text-[10px] font-semibold text-chalk sm:text-xs">{% translate "Court 3 · free" %}</span></div>
             {% endfor %}
           </div>
         </div>
@@ -86,7 +86,7 @@
       <div class="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-end">
         <div>
           <p class="eyebrow">{% translate "How it works" %}</p>
-          <h2 id="lanes-title" class="mt-3 font-display text-5xl leading-[0.92] font-extrabold tracking-tight text-pitch-900 md:text-7xl">{% translate "Two sides of every game." %}</h2>
+          <h2 id="lanes-title" class="mt-3 font-display text-[2.1rem] leading-[1.06] font-extrabold tracking-tight text-pitch-900 md:text-5xl">{% translate "Two sides of every game." %}</h2>
         </div>
         <p class="text-lg text-slate-600">{% translate "Players find and book a court. Venues run every court from one calendar. Matchvia connects the two, live." %}</p>
       </div>
@@ -95,18 +95,18 @@
       <div class="mt-14 grid items-center gap-10 border-t border-slate-300/70 pt-12 md:mt-20 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-16 md:pt-16">
         <div class="reveal">
           <p class="text-sm font-semibold text-green-700">{% translate "For players" %}</p>
-          <h3 class="mt-2 font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-pitch-900 md:text-5xl">{% translate "From group chat to court in a few taps." %}</h3>
+          <h3 class="mt-2 font-display text-[1.6rem] leading-[1.08] font-extrabold tracking-tight text-pitch-900 md:text-[2.1rem]">{% translate "From group chat to court in a few taps." %}</h3>
           <ol class="relative mt-8 space-y-7 before:absolute before:top-2 before:bottom-2 before:left-[1.1rem] before:w-px before:bg-slate-300">
             <li class="relative flex gap-5">
-              <span class="score relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-pitch-900 text-lg text-flood-400 ring-4 ring-chalk">1</span>
+              <span class="score relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-pitch-900 text-sm text-flood-400 ring-4 ring-chalk">1</span>
               <span><b class="block text-lg text-pitch-900">{% translate "Pick your game" %}</b><span class="text-slate-600">{% translate "Futsal or indoor cricket, your area, your day and time." %}</span></span>
             </li>
             <li class="relative flex gap-5">
-              <span class="score relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-pitch-900 text-lg text-flood-400 ring-4 ring-chalk">2</span>
+              <span class="score relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-pitch-900 text-sm text-flood-400 ring-4 ring-chalk">2</span>
               <span><b class="block text-lg text-pitch-900">{% translate "See real free times" %}</b><span class="text-slate-600">{% translate "Every free court near you, with the price." %}</span></span>
             </li>
             <li class="relative flex gap-5">
-              <span class="score relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-green-700 text-lg text-white ring-4 ring-chalk">{% icon "check" "size-5" %}</span>
+              <span class="score relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full bg-green-700 text-sm text-white ring-4 ring-chalk">{% icon "check" "size-5" %}</span>
               <span><b class="block text-lg text-pitch-900">{% translate "Confirm and play" %}</b><span class="text-slate-600">{% translate "You get an SMS confirmation. Pay at the venue." %}</span></span>
             </li>
           </ol>
@@ -128,7 +128,7 @@
             </div>
             <div class="space-y-3 p-4">
               <div>
-                <p class="font-display text-2xl leading-none font-extrabold text-pitch-900">Arena X</p>
+                <p class="font-display text-lg leading-tight font-extrabold text-pitch-900">Arena X</p>
                 <p class="mt-1 text-xs text-slate-600">Malabe · {% translate "Futsal" %}</p>
               </div>
               <div class="flex gap-1.5 overflow-hidden">
@@ -137,15 +137,15 @@
                 <span class="rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-slate-700">Sat 6 Dec</span>
               </div>
               <div class="rounded-lg border border-slate-200 bg-white p-3">
-                <p class="font-display text-lg font-extrabold text-pitch-900">{% translate "Court 1" %}</p>
+                <p class="font-display text-sm font-extrabold text-pitch-900">{% translate "Court 1" %}</p>
                 <div class="mt-2 grid grid-cols-3 gap-1.5">
-                  <span class="rounded-md border-2 border-green-600 py-1.5 text-center"><span class="score block text-sm leading-none">6:00 pm</span><span class="text-[10px] text-slate-500">Rs. 3,500</span></span>
-                  <span class="rounded-md border-2 border-green-700 bg-green-700 py-1.5 text-center text-white"><span class="score block text-sm leading-none">7:00 pm</span><span class="text-[10px] text-green-100">Rs. 4,000</span></span>
+                  <span class="rounded-md border-2 border-green-600 py-1.5 text-center"><span class="score block text-xs leading-tight">6:00 pm</span><span class="text-[10px] text-slate-500">Rs. 3,500</span></span>
+                  <span class="rounded-md border-2 border-green-700 bg-green-700 py-1.5 text-center text-white"><span class="score block text-xs leading-tight">7:00 pm</span><span class="text-[10px] text-green-100">Rs. 4,000</span></span>
                   <span class="rounded-md border border-dashed border-slate-300 bg-slate-50 py-1.5 text-center text-slate-400"><span class="block text-sm leading-none line-through">8:00 pm</span><span class="text-[10px]">{% translate "Unavailable" %}</span></span>
                 </div>
               </div>
               <div class="flex items-center justify-between rounded-lg bg-pitch-900 px-3 py-2.5 text-white">
-                <span class="text-xs"><span class="score block text-base leading-none text-flood-400">7:00 pm · Rs. 4,000</span>{% translate "Pay at the venue" %}</span>
+                <span class="min-w-0 text-[11px] leading-tight"><span class="score block text-sm text-flood-400">7:00 pm</span>Rs. 4,000 · {% translate "Pay at the venue" %}</span>
                 <span class="rounded-md bg-green-600 px-2.5 py-1.5 text-xs font-semibold">{% translate "Confirm" %}</span>
               </div>
             </div>
@@ -177,16 +177,16 @@
             </div>
             <div class="space-y-3 p-4">
               <div class="floodlit flex items-center justify-between rounded-lg px-4 py-3 text-white">
-                <span><span class="block text-[10px] font-semibold text-flood-300">{% translate "Venue dashboard" %}</span><span class="font-display text-xl leading-none font-extrabold">Arena X</span></span>
+                <span><span class="block text-[10px] font-semibold text-flood-300">{% translate "Venue dashboard" %}</span><span class="font-display text-base leading-tight font-extrabold">Arena X</span></span>
                 <span class="rounded-full bg-flood-400 px-2 py-0.5 text-[10px] font-semibold text-pitch-900">{% translate "1 request waiting" %}</span>
               </div>
               <div class="grid grid-cols-3 overflow-hidden rounded-lg bg-pitch-900 text-center text-white">
-                <span class="border-r border-white/10 py-2"><span class="block text-[10px] text-chalk-dim">{% translate "Bookings" %}</span><span class="score text-xl leading-none text-flood-400">7</span></span>
-                <span class="border-r border-white/10 py-2"><span class="block text-[10px] text-chalk-dim">{% translate "Expected" %}</span><span class="score text-xl leading-none text-flood-400">Rs. 24,500</span></span>
-                <span class="py-2"><span class="block text-[10px] text-chalk-dim">{% translate "Free peak slots" %}</span><span class="score text-xl leading-none text-flood-400">2</span></span>
+                <span class="border-r border-white/10 py-2"><span class="block text-[10px] text-chalk-dim">{% translate "Bookings" %}</span><span class="score text-base leading-tight text-flood-400">7</span></span>
+                <span class="border-r border-white/10 py-2"><span class="block text-[10px] text-chalk-dim">{% translate "Expected" %}</span><span class="score text-base leading-tight text-flood-400">Rs. 24,500</span></span>
+                <span class="py-2"><span class="block text-[10px] text-chalk-dim">{% translate "Free peak slots" %}</span><span class="score text-base leading-tight text-flood-400">2</span></span>
               </div>
               <div class="grid grid-cols-[2.6rem_repeat(3,minmax(0,1fr))] gap-1.5 text-[11px] leading-tight">
-                <span></span><b class="font-display text-sm text-pitch-900">{% translate "Court 1" %}</b><b class="font-display text-sm text-pitch-900">{% translate "Court 2" %}</b><b class="font-display text-sm text-pitch-900">{% translate "Court 3" %}</b>
+                <span></span><b class="font-display text-xs text-pitch-900">{% translate "Court 1" %}</b><b class="font-display text-xs text-pitch-900">{% translate "Court 2" %}</b><b class="font-display text-xs text-pitch-900">{% translate "Court 3" %}</b>
                 <span class="score pt-1 text-right text-xs text-slate-500">6 pm</span>
                 <span class="rounded-md border-l-4 border-blue-600 bg-blue-50 p-1.5"><b class="block text-slate-800">Team Kasun</b><span class="text-blue-800">{% translate "Online" %}</span></span>
                 <span class="rounded-md border-l-4 border-purple-600 bg-purple-50 p-1.5"><b class="block text-slate-800">Ruwan</b><span class="text-purple-800">{% translate "Phone" %}</span></span>
@@ -206,7 +206,7 @@
 
         <div class="reveal order-1 md:order-2">
           <p class="text-sm font-semibold text-green-700">{% translate "For venues" %}</p>
-          <h3 class="mt-2 font-display text-4xl leading-[0.95] font-extrabold tracking-tight text-pitch-900 md:text-5xl">{% translate "Every court. One calendar." %}</h3>
+          <h3 class="mt-2 font-display text-[1.6rem] leading-[1.08] font-extrabold tracking-tight text-pitch-900 md:text-[2.1rem]">{% translate "Every court. One calendar." %}</h3>
           <p class="mt-4 text-lg text-slate-600">{% translate "Online, phone, WhatsApp and walk-in bookings land in one live calendar your whole team can use." %}</p>
           <ul class="mt-6 divide-y divide-slate-300/70 border-y border-slate-300/70">
             <li class="flex items-center gap-3 py-3 font-semibold text-pitch-900"><span class="text-green-700">{% icon "check" "size-5" %}</span>{% translate "No double bookings, ever" %}</li>
@@ -222,11 +222,11 @@
   {# ===================== Scene 4: the proof (scoreboard) ===================== #}
   <section class="floodlit relative overflow-hidden text-white" aria-labelledby="proof-title">
     <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
-      <h2 id="proof-title" class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-6xl">{% translate "Built for match night." %}</h2>
+      <h2 id="proof-title" class="font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-tight md:text-[2.6rem]">{% translate "Built for match night." %}</h2>
       <div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div class="reveal rounded-xl border border-flood-400/40 bg-pitch-950/60 p-5 lg:col-span-2 lg:row-span-2">
-          <p class="score text-7xl leading-none text-flood-400 md:text-8xl">0</p>
-          <p class="mt-2 font-display text-3xl font-extrabold">{% translate "double bookings" %}</p>
+          <p class="score text-5xl leading-tight text-flood-400 md:text-6xl">0</p>
+          <p class="mt-2 font-display text-xl font-extrabold">{% translate "double bookings" %}</p>
           <p class="mt-2 max-w-sm text-chalk-dim">{% translate "Two bookings can never take the same court at the same time. The system refuses it, every time." %}</p>
         </div>
         <div class="reveal rounded-xl border border-white/10 bg-white/5 p-5"><span class="text-flood-400">{% icon "phone" "size-7" %}</span><p class="mt-3 font-semibold">{% translate "SMS confirmation, and a reminder before kick-off" %}</p></div>
@@ -241,12 +241,12 @@
   <section class="grid md:grid-cols-2" aria-label="{% translate 'Get started' %}">
     <a href="#find" class="group flex min-h-64 flex-col justify-between gap-6 bg-green-700 p-8 text-white transition-colors duration-200 hover:bg-green-800 md:p-12">
       <span class="eyebrow text-green-100">{% translate "Players" %}</span>
-      <span class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-6xl">{% translate "I want to play." %}</span>
+      <span class="font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-tight md:text-[2.6rem]">{% translate "I want to play." %}</span>
       <span class="inline-flex items-center gap-2 font-semibold">{% translate "Find a court" %}<span class="transition-transform duration-200 group-hover:translate-x-1">{% icon "chevron-right" "size-5" %}</span></span>
     </a>
     <a href="{% url 'for_venues' %}" class="group flex min-h-64 flex-col justify-between gap-6 bg-pitch-950 p-8 text-white transition-colors duration-200 hover:bg-pitch-900 md:p-12">
       <span class="eyebrow text-flood-300">{% translate "Venue owners" %}</span>
-      <span class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight md:text-6xl">{% translate "I run a venue." %}</span>
+      <span class="font-display text-[2.1rem] leading-[1.05] font-extrabold tracking-tight md:text-[2.6rem]">{% translate "I run a venue." %}</span>
       <span class="inline-flex items-center gap-2 font-semibold text-flood-300">{% translate "List your venue" %}<span class="transition-transform duration-200 group-hover:translate-x-1">{% icon "chevron-right" "size-5" %}</span></span>
     </a>
   </section>

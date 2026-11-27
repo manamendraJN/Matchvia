@@ -42,11 +42,13 @@ def test_for_venues_page(client):
 
 def test_display_font_is_self_hosted_and_preloaded(client):
     html = client.get(reverse("home")).content.decode()
-    assert "vendor/fonts/barlow-condensed-800-latin.woff2" in html
+    assert "vendor/fonts/unbounded-var-latin.woff2" in html
     assert "fonts.googleapis.com" not in html
     fonts = Path(settings.BASE_DIR) / "static" / "vendor" / "fonts"
-    assert (fonts / "barlow-condensed-800-latin.woff2").stat().st_size > 10_000
-    assert (fonts / "OFL-BarlowCondensed.txt").exists()
+    for name in ("unbounded-var-latin.woff2", "onest-var-latin.woff2"):
+        assert (fonts / name).stat().st_size > 10_000
+    assert (fonts / "OFL-Unbounded.txt").exists()
+    assert (fonts / "OFL-Onest.txt").exists()
 
 
 def test_no_inline_style_attributes_in_templates():
