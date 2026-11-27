@@ -437,10 +437,24 @@
 
 /* Hero court fades in from below, so its lines never cross the headline or text. */
 .hero-fade {
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 100%);
   mask-image: linear-gradient(to top, #000 40%, transparent 100%);
+}
+/* A soft dark pool behind the hero text: lines and floodlight beams never cut its contrast. */
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  inset: -2.5rem -3rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(4 17 10 / 0.85), rgb(4 17 10 / 0.55) 60%, transparent);
+  pointer-events: none;
+}
+.hero-copy p {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
 }
 /* Sideways rows (days): a slim, quiet scrollbar and a fade at the right edge hinting at more. */
 .scroll-row {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
   scrollbar-width: thin;
   scrollbar-color: var(--color-slate-300) transparent;
   mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);

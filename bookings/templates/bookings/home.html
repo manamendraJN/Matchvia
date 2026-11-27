@@ -29,7 +29,7 @@
     </div>
 
     <div class="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 pt-10 pb-16 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-center md:gap-12 md:pt-20 md:pb-28">
-      <div class="space-y-5">
+      <div class="hero-copy relative space-y-5">
         <p class="eyebrow text-flood-300">{% translate "Futsal and indoor cricket" %}</p>
         <h1 id="hero-title" class="font-display text-[3.4rem] leading-[0.88] font-extrabold tracking-tight sm:text-7xl lg:text-8xl">
           <span class="word [--w:0.05s]">{% translate "Book your court." %}</span><br>
@@ -69,9 +69,9 @@
           {# the court's lines become the timetable: three courts, four times #}
           <div class="absolute inset-[6%] grid grid-cols-3 gap-2 sm:gap-3" role="img" aria-label="{% translate 'Example timetable: three courts with free and booked times' %}">
             {% for row in "1234" %}
-              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950/80 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t1 %} pm</span><span class="text-[10px] text-chalk-dim sm:text-xs">{% translate "Court 1 · free" %}</span></div>
-              <div class="turn-slot flex flex-col items-center justify-center rounded-md border border-white/15 bg-white/5 text-center"><span class="score text-lg leading-none text-white/40 line-through sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t2 %} pm</span><span class="text-[10px] text-white/50 sm:text-xs">{% translate "Court 2 · booked" %}</span></div>
-              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950/80 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t3 %} pm</span><span class="text-[10px] text-chalk-dim sm:text-xs">{% translate "Court 3 · free" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t1 %} pm</span><span class="text-[10px] font-semibold text-chalk sm:text-xs">{% translate "Court 1 · free" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border border-white/20 bg-pitch-800 text-center"><span class="score text-lg leading-none text-white/70 line-through decoration-2 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t2 %} pm</span><span class="text-[10px] font-semibold text-white/80 sm:text-xs">{% translate "Court 2 · booked" %}</span></div>
+              <div class="turn-slot flex flex-col items-center justify-center rounded-md border-2 border-flood-400 bg-pitch-950 text-center"><span class="score text-lg leading-none text-flood-300 sm:text-2xl">{% cycle "5:00" "6:00" "7:00" "8:00" as t3 %} pm</span><span class="text-[10px] font-semibold text-chalk sm:text-xs">{% translate "Court 3 · free" %}</span></div>
             {% endfor %}
           </div>
         </div>
